@@ -217,6 +217,7 @@ nextPageBtn.addEventListener('click', () => {
         resultCard.style.display = 'none';
 
         page2Card.style.display = 'block';
+        window.scrollTo(0, 0);
         page2Card.classList.add('show', 'flipping', 'flip-in');
         wrapper.classList.add('letter-view');
 
@@ -236,6 +237,7 @@ prevPageBtn.addEventListener('click', () => {
         page2Card.style.display = 'none';
 
         resultCard.style.display = 'block';
+        window.scrollTo(0, 0);
         resultCard.classList.add('show', 'flipping', 'flip-in-reverse');
         wrapper.classList.remove('letter-view');
 
@@ -253,6 +255,7 @@ nextPage2Btn.addEventListener('click', () => {
         page2Card.style.display = 'none';
 
         page3Card.style.display = 'block';
+        window.scrollTo(0, 0);
         page3Card.classList.add('show', 'flipping', 'flip-in');
         wrapper.classList.add('letter-view');
 
@@ -272,6 +275,7 @@ prevPage2Btn.addEventListener('click', () => {
         page3Card.style.display = 'none';
 
         page2Card.style.display = 'block';
+        window.scrollTo(0, 0);
         page2Card.classList.add('show', 'flipping', 'flip-in-reverse');
         wrapper.classList.add('letter-view');
 
