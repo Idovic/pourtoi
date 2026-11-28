@@ -47,9 +47,9 @@ const cuteMessages = [
     { text: 'Pense à nos souvenirs ensemble ! 💕', noText: 'Nooon' },
     { text: 'Tu restes ma personne préférée 💔', noText: 'Non...' },
     { text: 'Allez, juste un petit oui ? 🍒', noText: 'Non' },
-    { text: 'Je serai encore plus mignon si tu dis oui 😢', noText: 'N-non' },
+    { text: 'Il y a un gâteau virtuel qui t’attend 🎂', noText: 'N-non' },
     { text: 'Dernière chance de me faire sourire 🙏', noText: '...' },
-    { text: 'D’accord... Je t’aimerai quand même 💖', noText: '' },
+    { text: 'Bon… je t’aime quand même, alors dis oui 💖', noText: '' },
 ];
 
 function showCutePopup(message) {
@@ -82,7 +82,7 @@ function handleNoClick() {
     const noScale = Math.max(1 - noClickCount * 0.15, 0.3);
     noBtn.style.transform = `scale(${noScale})`;
     noBtn.style.opacity = Math.max(1 - noClickCount * 0.12, 0.3);
-    noBtn.textContent = currentMessage.noText || 'No';
+    noBtn.textContent = currentMessage.noText || 'Non';
 
     if (noClickCount >= cuteMessages.length) {
         noBtn.style.transition = 'all 0.5s ease';
@@ -91,7 +91,7 @@ function handleNoClick() {
 
         setTimeout(() => {
             noBtn.style.display = 'none';
-            showCutePopup('Le bouton Non a abandonné! Clique simplement sur Oui! 💖');
+            showCutePopup('Le bouton « Non » a abandonné ! Il ne reste plus que « Oui » 💖');
         }, 500);
     }
 }
@@ -115,7 +115,11 @@ yesBtn.addEventListener('click', () => {
         resultCard.classList.add('show');
 
         music.volume = 0.5;
-        music.play().catch(() => console.log('Audio autoplay blocked'));
+        music.play().then(() => {
+            isMusicPlaying = true;
+            musicBtn.textContent = '🔊';
+            musicBtn.classList.add('playing');
+        }).catch(() => {});
 
         launchHearts();
         launchConfetti();
@@ -279,11 +283,11 @@ prevPage2Btn.addEventListener('click', () => {
 
 function launchFloatingPhotos() {
     const photos = [
-        'data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22240%22 viewBox=%220 0 240 240%22%3E%3Crect width=%22240%22 height=%22240%22 rx=%2230%22 fill=%22%23ffd9e8%22/%3E%3Ccircle cx=%2270%22 cy=%2280%22 r=%2250%22 fill=%22%23fff4a8%22/%3E%3Ccircle cx=%22160%22 cy=%22100%22 r=%2240%22 fill=%22%23ffb3d1%22/%3E%3Ccircle cx=%2290%22 cy=%2280%22 r=%226%22 fill=%22%23333%22/%3E%3Ccircle cx=%22130%22 cy=%2290%22 r=%226%22 fill=%22%23333%22/%3E%3Cpath d=%22M80 110c10 12 30 12 40 0%22 stroke=%22%23e85d8d%22 stroke-width=%228%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3Cpath d=%22M78 170c18-32 66-32 84 0%22 fill=%22%23ffffff%22 fill-opacity=%220.7%22/%3E%3Ctext x=%22120%22 y=%22205%22 text-anchor=%22middle%22 font-family=%22Arial, sans-serif%22 font-size=%2220%22 fill=%22%23d63384%22%3ECute%3C/text%3E%3C/svg%3E',
-        'data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22240%22 viewBox=%220 0 240 240%22%3E%3Crect width=%22240%22 height=%22240%22 rx=%2230%22 fill=%22%23ffe7f1%22/%3E%3Ccircle cx=%22120%22 cy=%22100%22 r=%2262%22 fill=%22%23ff8fb8%22/%3E%3Ccircle cx=%22100%22 cy=%2290%22 r=%226%22 fill=%22%23333%22/%3E%3Ccircle cx=%22140%22 cy=%2290%22 r=%226%22 fill=%22%23333%22/%3E%3Cpath d=%22M95 122c15 18 35 18 50 0%22 stroke=%22%23ffffff%22 stroke-width=%228%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3Cpath d=%22M60 170c18-26 102-26 120 0%22 fill=%22%23fff%22 fill-opacity=%220.55%22/%3E%3Cpath d=%22M45 55l8-16 8 16 16 8-16 8-8 16-8-16-16-8z%22 fill=%22%23ffd166%22/%3E%3Ctext x=%22120%22 y=%22205%22 text-anchor=%22middle%22 font-family=%22Arial, sans-serif%22 font-size=%2220%22 fill=%22%23d63384%22%3ELove%3C/text%3E%3C/svg%3E',
-        'data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22240%22 viewBox=%220 0 240 240%22%3E%3Crect width=%22240%22 height=%22240%22 rx=%2230%22 fill=%22%23fff0f5%22/%3E%3Ccircle cx=%22100%22 cy=%2280%22 r=%2248%22 fill=%22%23a8e6cf%22/%3E%3Ccircle cx=%22140%22 cy=%22100%22 r=%2258%22 fill=%22%23b8c0ff%22/%3E%3Ccircle cx=%2290%22 cy=%2278%22 r=%226%22 fill=%22%23333%22/%3E%3Ccircle cx=%22128%22 cy=%2290%22 r=%226%22 fill=%22%23333%22/%3E%3Cpath d=%22M85 116c12 10 28 10 40 0%22 stroke=%22%23e85d8d%22 stroke-width=%228%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3Cpath d=%22M58 168c15-28 104-28 120 0%22 fill=%22%23fff%22 fill-opacity=%220.65%22/%3E%3Ctext x=%22120%22 y=%22205%22 text-anchor=%22middle%22 font-family=%22Arial, sans-serif%22 font-size=%2220%22 fill=%22%23d63384%22%3ECute%3C/text%3E%3C/svg%3E',
-        'data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22240%22 viewBox=%220 0 240 240%22%3E%3Crect width=%22240%22 height=%22240%22 rx=%2230%22 fill=%22%23ffe0ec%22/%3E%3Ccircle cx=%22120%22 cy=%22100%22 r=%2258%22 fill=%22%23ffcad4%22/%3E%3Ccircle cx=%22100%22 cy=%2290%22 r=%226%22 fill=%22%23333%22/%3E%3Ccircle cx=%22140%22 cy=%2290%22 r=%226%22 fill=%22%23333%22/%3E%3Cpath d=%22M92 122c14 14 42 14 56 0%22 stroke=%22%23ffffff%22 stroke-width=%228%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3Cpath d=%22M70 170c16-24 84-24 100 0%22 fill=%22%23fff%22 fill-opacity=%220.6%22/%3E%3Cpath d=%22M175 52c10 0 18 8 18 18s-8 18-18 18-18-8-18-18 8-18 18-18zm-12 18l12 12 24-24%22 fill=%22none%22 stroke=%22%23ff5d8f%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ctext x=%22120%22 y=%22205%22 text-anchor=%22middle%22 font-family=%22Arial, sans-serif%22 font-size=%2220%22 fill=%22%23d63384%22%3ELove%3C/text%3E%3C/svg%3E',
-        'data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22240%22 viewBox=%220 0 240 240%22%3E%3Crect width=%22240%22 height=%22240%22 rx=%2230%22 fill=%22%23fff5d6%22/%3E%3Ccircle cx=%2290%22 cy=%2295%22 r=%2248%22 fill=%22%23ffd166%22/%3E%3Ccircle cx=%22150%22 cy=%2285%22 r=%2242%22 fill=%22%23ffb3c6%22/%3E%3Ccircle cx=%2278%22 cy=%2288%22 r=%226%22 fill=%22%23333%22/%3E%3Ccircle cx=%22118%22 cy=%2282%22 r=%226%22 fill=%22%23333%22/%3E%3Cpath d=%22M78 116c12 12 30 12 42 0%22 stroke=%22%23e85d8d%22 stroke-width=%228%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3Cpath d=%22M58 168c18-28 102-28 120 0%22 fill=%22%23fff%22 fill-opacity=%220.55%22/%3E%3Ctext x=%22120%22 y=%22205%22 text-anchor=%22middle%22 font-family=%22Arial, sans-serif%22 font-size=%2220%22 fill=%22%23d63384%22%3ECute%3C/text%3E%3C/svg%3E'
+        'data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22240%22 viewBox=%220 0 240 240%22%3E%3Crect width=%22240%22 height=%22240%22 rx=%2230%22 fill=%22%23ffd9e8%22/%3E%3Ccircle cx=%2270%22 cy=%2280%22 r=%2250%22 fill=%22%23fff4a8%22/%3E%3Ccircle cx=%22160%22 cy=%22100%22 r=%2240%22 fill=%22%23ffb3d1%22/%3E%3Ccircle cx=%2290%22 cy=%2280%22 r=%226%22 fill=%22%23333%22/%3E%3Ccircle cx=%22130%22 cy=%2290%22 r=%226%22 fill=%22%23333%22/%3E%3Cpath d=%22M80 110c10 12 30 12 40 0%22 stroke=%22%23e85d8d%22 stroke-width=%228%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3Cpath d=%22M78 170c18-32 66-32 84 0%22 fill=%22%23ffffff%22 fill-opacity=%220.7%22/%3E%3Ctext x=%22120%22 y=%22205%22 text-anchor=%22middle%22 font-family=%22Arial, sans-serif%22 font-size=%2220%22 fill=%22%23d63384%22%3EBisous%3C/text%3E%3C/svg%3E',
+        'data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22240%22 viewBox=%220 0 240 240%22%3E%3Crect width=%22240%22 height=%22240%22 rx=%2230%22 fill=%22%23ffe7f1%22/%3E%3Ccircle cx=%22120%22 cy=%22100%22 r=%2262%22 fill=%22%23ff8fb8%22/%3E%3Ccircle cx=%22100%22 cy=%2290%22 r=%226%22 fill=%22%23333%22/%3E%3Ccircle cx=%22140%22 cy=%2290%22 r=%226%22 fill=%22%23333%22/%3E%3Cpath d=%22M95 122c15 18 35 18 50 0%22 stroke=%22%23ffffff%22 stroke-width=%228%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3Cpath d=%22M60 170c18-26 102-26 120 0%22 fill=%22%23fff%22 fill-opacity=%220.55%22/%3E%3Cpath d=%22M45 55l8-16 8 16 16 8-16 8-8 16-8-16-16-8z%22 fill=%22%23ffd166%22/%3E%3Ctext x=%22120%22 y=%22205%22 text-anchor=%22middle%22 font-family=%22Arial, sans-serif%22 font-size=%2220%22 fill=%22%23d63384%22%3EJe t%E2%80%99aime%3C/text%3E%3C/svg%3E',
+        'data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22240%22 viewBox=%220 0 240 240%22%3E%3Crect width=%22240%22 height=%22240%22 rx=%2230%22 fill=%22%23fff0f5%22/%3E%3Ccircle cx=%22100%22 cy=%2280%22 r=%2248%22 fill=%22%23a8e6cf%22/%3E%3Ccircle cx=%22140%22 cy=%22100%22 r=%2258%22 fill=%22%23b8c0ff%22/%3E%3Ccircle cx=%2290%22 cy=%2278%22 r=%226%22 fill=%22%23333%22/%3E%3Ccircle cx=%22128%22 cy=%2290%22 r=%226%22 fill=%22%23333%22/%3E%3Cpath d=%22M85 116c12 10 28 10 40 0%22 stroke=%22%23e85d8d%22 stroke-width=%228%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3Cpath d=%22M58 168c15-28 104-28 120 0%22 fill=%22%23fff%22 fill-opacity=%220.65%22/%3E%3Ctext x=%22120%22 y=%22205%22 text-anchor=%22middle%22 font-family=%22Arial, sans-serif%22 font-size=%2220%22 fill=%22%23d63384%22%3EBisous%3C/text%3E%3C/svg%3E',
+        'data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22240%22 viewBox=%220 0 240 240%22%3E%3Crect width=%22240%22 height=%22240%22 rx=%2230%22 fill=%22%23ffe0ec%22/%3E%3Ccircle cx=%22120%22 cy=%22100%22 r=%2258%22 fill=%22%23ffcad4%22/%3E%3Ccircle cx=%22100%22 cy=%2290%22 r=%226%22 fill=%22%23333%22/%3E%3Ccircle cx=%22140%22 cy=%2290%22 r=%226%22 fill=%22%23333%22/%3E%3Cpath d=%22M92 122c14 14 42 14 56 0%22 stroke=%22%23ffffff%22 stroke-width=%228%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3Cpath d=%22M70 170c16-24 84-24 100 0%22 fill=%22%23fff%22 fill-opacity=%220.6%22/%3E%3Cpath d=%22M175 52c10 0 18 8 18 18s-8 18-18 18-18-8-18-18 8-18 18-18zm-12 18l12 12 24-24%22 fill=%22none%22 stroke=%22%23ff5d8f%22 stroke-width=%228%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ctext x=%22120%22 y=%22205%22 text-anchor=%22middle%22 font-family=%22Arial, sans-serif%22 font-size=%2220%22 fill=%22%23d63384%22%3EJe t%E2%80%99aime%3C/text%3E%3C/svg%3E',
+        'data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22240%22 height=%22240%22 viewBox=%220 0 240 240%22%3E%3Crect width=%22240%22 height=%22240%22 rx=%2230%22 fill=%22%23fff5d6%22/%3E%3Ccircle cx=%2290%22 cy=%2295%22 r=%2248%22 fill=%22%23ffd166%22/%3E%3Ccircle cx=%22150%22 cy=%2285%22 r=%2242%22 fill=%22%23ffb3c6%22/%3E%3Ccircle cx=%2278%22 cy=%2288%22 r=%226%22 fill=%22%23333%22/%3E%3Ccircle cx=%22118%22 cy=%2282%22 r=%226%22 fill=%22%23333%22/%3E%3Cpath d=%22M78 116c12 12 30 12 42 0%22 stroke=%22%23e85d8d%22 stroke-width=%228%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3Cpath d=%22M58 168c18-28 102-28 120 0%22 fill=%22%23fff%22 fill-opacity=%220.55%22/%3E%3Ctext x=%22120%22 y=%22205%22 text-anchor=%22middle%22 font-family=%22Arial, sans-serif%22 font-size=%2220%22 fill=%22%23d63384%22%3EBisous%3C/text%3E%3C/svg%3E'
     ];
 
     let launchIndex = 0;
@@ -297,7 +301,7 @@ function launchFloatingPhotos() {
         const img = document.createElement('img');
         img.src = photo;
         img.className = `floating-photo ${size}`;
-        img.alt = 'Cute cartoon image';
+        img.alt = '';
 
         const side = sideOverride || (Math.random() > 0.5 ? 'left' : 'right');
         if (side === 'left') {
